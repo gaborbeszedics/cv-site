@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Egyedi színtéma Tailwind v4-hez (CSS-first @theme) */
+@theme {
+  /* brand */
+  --color-brand-50:  #eefcf4;
+  --color-brand-100: #d6f6e4;
+  --color-brand-200: #b0eccd;
+  --color-brand-300: #7fdeb2;
+  --color-brand-400: #4dcd95;
+  --color-brand-500: #22b473; /* fő zöld */
+  --color-brand-600: #17945c;
+  --color-brand-700: #15794d;
+  --color-brand-800: #135f40;
+  --color-brand-900: #114e35;
+  /* accent */
+  --color-accent-500: #FFD166;
+  --color-accent-600: #E0B44D;
+}
+
+html { scroll-behavior: smooth; }
+section { scroll-margin-top: 96px; }
+
+.bg-blob {
+position: absolute;
+inset: -20% -10% auto -10%;
+height: 70vmax;
+filter: blur(56px);
+background: radial-gradient(circle at 20% 30%, theme('colors.brand.300'), transparent 40%),
+radial-gradient(circle at 80% 20%, theme('colors.accent.500'), transparent 35%),
+radial-gradient(circle at 60% 80%, theme('colors.brand.500'), transparent 40%);
+opacity: 0.6;
+pointer-events: none;
+}
+
+/* Nyomtatás: 1 oldalas összefoglalóhoz optimalizálás */
+@media print {
+body { font-size: 12px; line-height: 1.2; }
+header, nav, .bg-blob, footer, button { display: none !important; }
+section { page-break-inside: avoid; margin: 0; padding: 0.5rem 0; }
+.print\:text-sm { font-size: 0.875rem; }
+.print\:text-xs { font-size: 0.75rem; }
+.print\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.print\:p-2 { padding: 0.5rem; }
+.print\:rounded-none { border-radius: 0; }
+.print\:border-0 { border: 0; }
+.print\:shadow-none { box-shadow: none; }
+.print\:h-6 { height: 1.5rem; }
+.print\:mt-1 { margin-top: 0.25rem; }
+.print\:space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
+--tw-space-y-reverse: 0;
+margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));
+margin-bottom: calc(0.125rem * var(--tw-space-y-reverse));
+}
+.print\:gap-1 { gap: 0.25rem; }
+.print\:px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.print\:py-0 { padding-top: 0; padding-bottom: 0; }
+}
