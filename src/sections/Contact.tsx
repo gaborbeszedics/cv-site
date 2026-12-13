@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, Phone, Github, Linkedin } from "lucide-react";
+import { Mail, Phone, Code2, Linkedin } from "lucide-react";
 import { content } from "@/data/content";
 
 export default function Contact() {
@@ -48,7 +48,7 @@ export default function Contact() {
             )}
             {content.github && (
               <li className="flex items-center gap-2">
-                <Github className="w-4 h-4 text-brand-600" />
+                <Code2 className="w-4 h-4 text-brand-600" />
                 <a
                   className="hover:text-brand-700"
                   href={content.github}
